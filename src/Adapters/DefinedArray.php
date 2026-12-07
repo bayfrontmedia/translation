@@ -1,28 +1,38 @@
-<?php
+<?php /** @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection */
+
+declare(strict_types=1);
 
 namespace Bayfront\Translation\Adapters;
 
 use Bayfront\Translation\AdapterInterface;
 
-class DefinedArray implements AdapterInterface
+/**
+ * Reads translations from a predefined array.
+ */
+readonly class DefinedArray implements AdapterInterface
 {
 
-    protected array $translations;
-
-    public function __construct(array $translations)
+    /**
+     * @param array<string, array<string, array<mixed>>> $translations Translations keyed by locale, then ID
+     */
+    public function __construct(protected array $translations)
     {
-        $this->translations = $translations;
     }
 
+    /**
+     * @inheritDoc
+     */
     public function read(string $locale, string $id): array
     {
+        return $this->readLocale($locale)[$id] ?? [];
+    }
 
-        if (isset($this->translations[$locale][$id])) {
-            return $this->translations[$locale][$id];
-        }
-
-        return [];
-
+    /**
+     * @inheritDoc
+     */
+    public function readLocale(string $locale): array
+    {
+        return array_filter($this->translations[$locale] ?? [], is_array(...));
     }
 
 }

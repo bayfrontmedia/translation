@@ -12,6 +12,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [3.0.0] - 2026.12.06
+
+### Added
+
+- Added `readLocale()` method to `AdapterInterface` and all adapters.
+- Added `createTable()` method to the `PDO` adapter.
+- Added `$throw_exceptions` constructor parameter to the `PDO` adapter.
+- Added `sayEscaped()` method, which escapes the translation for use in HTML.
+- Added PHPUnit tests, PHPStan analysis and a GitHub Actions workflow.
+
+### Changed
+
+- Updated minimum PHP version to `8.4`.
+- `ext-pdo` is now suggested instead of required, as it is only needed by the `PDO` adapter.
+- Removed dependency on `bayfrontmedia/php-array-helpers`.
+- The `PDO` adapter no longer creates the table in its constructor. Use `createTable()` instead.
+- The `PDO` adapter reads all translations for a locale with a single query, and keeps them in memory.
+- The `PDO` adapter no longer changes the error mode of the `\PDO` instance.
+- The `PDO` adapter throws an `AdapterException` when the database cannot be read or contains invalid JSON,
+unless `$throw_exceptions` is `false`.
+- The `PDO` adapter table is now created with a primary key and portable column types,
+so it also works with SQLite and PostgreSQL.
+- The `Local` adapter root path is now required, and is no longer forced to begin with `/`.
+- The `Local` adapter only reads locales and IDs containing letters, numbers, underscores and hyphens.
+- The `DefinedArray` and `Local` adapters are now `readonly` classes.
+- `say()` throws a `TranslationException` when the translation cannot be output as a string.
+- A string without an ID (no `.`) is treated as a translation which is not found,
+returning the original string or throwing a `TranslationException` instead of returning `null`.
+- `setLocale()` and `addTranslations()` return `static`.
+
+### Removed
+
+- Removed `replace()` and `replaceAll()` methods.
+
+### Fixed
+
+- Fixed bug where translations were read from the adapter on every call to `get()` instead of only once per ID.
+- Fixed bug where an ID with the same name as a locale was not read from the adapter.
+- Fixed bug where a replacement value containing a variable could be replaced by a later replacement.
+
+### Security
+
+- Fixed path traversal in the `Local` adapter, where a locale or ID containing `..` or `/` could
+be used to `require` a PHP file outside the root path.
+
 ## [2.0.1] - 2024.12.23
 
 ### Added
