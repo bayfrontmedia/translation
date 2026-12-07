@@ -37,6 +37,7 @@ so it also works with SQLite and PostgreSQL.
 - The `Local` adapter root path is now required, and is no longer forced to begin with `/`.
 - The `Local` adapter only reads locales and IDs containing letters, numbers, underscores and hyphens.
 - The `DefinedArray` and `Local` adapters are now `readonly` classes.
+- Translations read from an adapter are no longer copied in memory unless translations have been added for the same ID.
 - `say()` throws a `TranslationException` when the translation cannot be output as a string.
 - A string without an ID (no `.`) is treated as a translation which is not found,
 returning the original string or throwing a `TranslationException` instead of returning `null`.

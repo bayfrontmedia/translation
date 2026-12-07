@@ -221,10 +221,19 @@ class Translate
 
         if (!isset($this->translations[$this->locale][$id])) {
 
-            $this->translations[$this->locale][$id] = array_replace_recursive(
-                $this->storage->read($this->locale, $id),
-                $this->added_translations[$this->locale][$id] ?? []
-            );
+            $read = $this->storage->read($this->locale, $id);
+
+            /*
+             * Only merge when translations have been added for this ID, as array_replace_recursive()
+             * always copies the array. Otherwise, the array is kept as-is, which allows an immutable
+             * array cached by OPcache (such as one returned by a Local adapter file) to be used without copying.
+             */
+
+            if (isset($this->added_translations[$this->locale][$id])) {
+                $read = array_replace_recursive($read, $this->added_translations[$this->locale][$id]);
+            }
+
+            $this->translations[$this->locale][$id] = $read;
 
         }
 

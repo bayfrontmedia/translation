@@ -218,6 +218,25 @@ class TranslateTest extends TestCase
 
     }
 
+    public function testAddTranslationsForOtherIdsDoNotChangeRead(): void
+    {
+
+        $adapter = new CountingAdapter(self::TRANSLATIONS);
+        $translate = new Translate($adapter, 'en');
+
+        $translate->addTranslations([
+            'en' => ['other' => ['title' => 'Other']],
+            'es' => ['dashboard' => ['title' => 'Otro']]
+        ]);
+
+        $this->assertSame('Account dashboard', $translate->get('dashboard.title'));
+        $this->assertSame(self::TRANSLATIONS['en']['dashboard'], $translate->getTranslations()['en']['dashboard']);
+        $this->assertSame('Other', $translate->get('other.title'));
+        $this->assertSame('Otro', $translate->setLocale('es')->get('dashboard.title'));
+        $this->assertSame(['en.dashboard' => 1, 'en.other' => 1, 'es.dashboard' => 1], $adapter->reads);
+
+    }
+
     public function testAddTranslationsAfterRead(): void
     {
 
