@@ -6,6 +6,7 @@ A PHP translation library utilizing multiple language storage options.
 - [Author](#author)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Tests](#tests)
 - [Usage](#usage)
 
 ## License
@@ -28,6 +29,14 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ```shell
 composer require bayfrontmedia/translation
+```
+
+## Tests
+
+```shell
+composer install
+composer test
+composer analyse
 ```
 
 ## Usage
