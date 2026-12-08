@@ -12,6 +12,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [2.1.0] - 2026.12.07
+
+### Added
+
+- Added `sayEscaped()` method, which escapes the translation for use in HTML.
+- Added `readLocale()` method to the `DefinedArray`, `Local` and `PDO` adapters.
+- Added `createTable()` method to the `PDO` adapter.
+- Added `$throw_exceptions` constructor parameter to the `PDO` adapter (default `false`).
+- Added PHPUnit tests, PHPStan analysis and a GitHub Actions workflow.
+- Tested up to PHP v8.5.
+
+### Changed
+
+- `ext-pdo` is now suggested instead of required, as it is only needed by the `PDO` adapter.
+- Removed dependency on `bayfrontmedia/php-array-helpers`.
+- Removed `ext-json` requirement, as it is always available since PHP 8.0.
+- The `PDO` adapter reads all translations for a locale with a single query, and keeps them in memory.
+- The `PDO` adapter table is now created with a primary key and portable column types,
+so it also works with SQLite and PostgreSQL. Existing tables are not changed.
+- Translations read from an adapter are no longer copied in memory unless translations have been added for the same ID.
+
+### Deprecated
+
+- Deprecated `replace()` and `replaceAll()` methods, which will be removed in v3.0.
+
+### Fixed
+
+- Fixed bug where translations were read from the adapter on every call to `get()` instead of only once per ID.
+- Fixed bug where an ID with the same name as a locale was not read from the adapter.
+- Fixed bug where a replacement value containing a variable could be replaced by a later replacement.
+
+### Security
+
+- Fixed path traversal in the `Local` adapter, where a locale or ID containing `..` or `/` could
+be used to `require` a PHP file outside the root path.
+The `Local` adapter now only reads locales and IDs containing letters, numbers, underscores and hyphens.
+
 ## [2.0.1] - 2024.12.23
 
 ### Added
